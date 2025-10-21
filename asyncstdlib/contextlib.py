@@ -234,7 +234,7 @@ class ExitStack:
         new_stack._exit_callbacks, self._exit_callbacks = self._exit_callbacks, deque()
         return new_stack
 
-    def push(self, exit: SE) -> SE:
+    def push(self, exit: SE) ->SE:
         """
         Registers a callback with the standard ``__aexit__`` method signature
 
@@ -266,15 +266,8 @@ class ExitStack:
             If a context manager must also be entered, use :py:meth:`~.enter_context`
             instead.
         """
-        try:
-            aexit = _slot_get(exit, "__aexit__")
-        except AttributeError:
-            try:
-                aexit = awaitify(_slot_get(exit, "__exit__"))
-            except AttributeError:
-                aexit = awaitify(exit)
-        self._exit_callbacks.append(aexit)
-        return exit
+        """TODO: Implement this function"""
+        pass
 
     def callback(self, callback: Callable, *args, **kwargs):
         """

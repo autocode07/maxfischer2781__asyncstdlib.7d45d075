@@ -179,8 +179,8 @@ def _empty_lru(function: Callable[..., Awaitable[R]]) -> LRUAsyncCallable[R]:
         return CacheInfo(0, misses, 0, 0)
 
     def cache_clear():
-        nonlocal misses
-        misses = 0
+        """TODO: Implement this function"""
+        pass
 
     wrapper.cache_info = cache_info
     wrapper.cache_clear = cache_clear

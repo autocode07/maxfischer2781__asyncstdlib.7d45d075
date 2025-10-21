@@ -82,7 +82,8 @@ class Switch:
     """Signal to the event loop to run another coroutine"""
 
     def __await__(self):
-        yield self
+        """TODO: Implement this function"""
+        pass
 
 
 def multi_sync(test_case: Callable[..., Coroutine]):

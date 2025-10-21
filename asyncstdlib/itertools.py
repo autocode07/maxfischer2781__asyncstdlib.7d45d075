@@ -349,8 +349,9 @@ class Tee(Generic[T]):
     def __getitem__(self, item) -> AsyncIterator[T]:
         return self._children[item]
 
-    def __iter__(self) -> Iterator[AnyIterable[T]]:
-        yield from self._children
+    def __iter__(self) ->Iterator[AnyIterable[T]]:
+        """TODO: Implement this function"""
+        return iter(self._children)
 
     async def __aenter__(self) -> "Tee[T]":
         return self

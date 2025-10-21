@@ -180,8 +180,9 @@ class SyncVariadic(Protocol[T, R]):
 class AsyncVariadic(Protocol[T, R]):
     """Type of an ``async def`` function taking any number of arguments"""
 
-    def __call__(self, *args: T) -> Awaitable[R]:
-        raise NotImplementedError
+    def __call__(self, *args: T) ->Awaitable[R]:
+        """TODO: Implement this function"""
+        pass
 
 
 async def map(
