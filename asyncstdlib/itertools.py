@@ -327,9 +327,7 @@ class Tee(Generic[T]):
     the iterators are safe if there is only ever one single "most advanced" iterator.
     """
 
-    def __init__(
-        self, iterable: AnyIterable[T], n: int = 2,
-    ):
+    def __init__(self, iterable: AnyIterable[T], n: int = 2):
         self._iterator = aiter(iterable)
         _cleanup = self._iterator is iterable
         self._buffers = [deque() for _ in range(n)]
